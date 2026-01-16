@@ -12,6 +12,9 @@ const app = express();
 app.use(helmet());
 app.use(cors());
 
+// Serve Static Frontend
+app.use(express.static('public'));
+
 // Rate Limiting
 const limiter = rateLimit({
     windowMs: 15 * 60 * 1000, // 15 minutes
@@ -32,7 +35,8 @@ app.use(express.json({ limit: '10kb' }));
 app.use('/api/v1/auth', authRoutes);
 
 // 404 Handler
-app.all('*', (req, res, next) => {
+// 404 Handler
+app.use((req, res, next) => {
     const err = new Error(`Can't find ${req.originalUrl} on this server!`);
     err.statusCode = 404;
     err.status = 'fail';

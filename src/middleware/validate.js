@@ -9,9 +9,13 @@ const validate = (schema) => (req, res, next) => {
         });
         next();
     } catch (err) {
-        // Format Zod errors
-        const errorMessage = err.errors.map((e) => e.message).join(', ');
-        next(new AppError(`Validation Error: ${errorMessage}`, 400));
+        // Check if it's a ZodError
+        if (err.name === 'ZodError' || err.errors || err.issues) {
+            const issues = err.issues || err.errors;
+            const errorMessage = issues ? issues.map((e) => e.message).join(', ') : err.message;
+            return next(new AppError(`Validation Error: ${errorMessage}`, 400));
+        }
+        next(err);
     }
 };
 

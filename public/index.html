@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure API Login Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-card">
+            <div class="header">
+                <h1>Welcome Back</h1>
+                <p>Enter your credentials to access your account.</p>
+            </div>
+            
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="user@example.com" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" id="submitBtn">
+                        <span class="btn-text">Sign In</span>
+                        <div class="loader"></div>
+                    </button>
+                </div>
+
+                <div id="message" class="message hidden"></div>
+            </form>
+
+            <div class="footer">
+                <p>Demo Credentials:</p>
+                <code>user@example.com</code> / <code>password123</code>
+            </div>
+        </div>
+        
+        <div id="resultArea" class="result-area hidden">
+            <h3>Login Successful!</h3>
+            <p><strong>Token Received:</strong></p>
+            <pre><code id="tokenDisplay"></code></pre>
+            <button id="resetBtn" class="secondary-btn">Log Out</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
